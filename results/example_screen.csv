@@ -1,0 +1,8 @@
+option_id,w_cm,slag_pct,fly_ash_pct,cover_mm,surrogate_years,simulated_years,outside_supported_range
+G_slag_and_fly_ash_65mm,0.4,35,20,65,58.1,47.5,
+F_30pct_slag_low_wcm_65mm,0.38,30,0,65,16.9,18.9,
+D_50pct_slag_50mm,0.45,50,0,50,13.1,12.9,
+E_25pct_fly_ash_50mm,0.45,0,25,50,11.1,9.3,
+B_plain_cement_75mm,0.45,0,0,75,8.5,9.2,
+C_30pct_slag_50mm,0.45,30,0,50,8.6,8.5,
+A_plain_cement_50mm,0.45,0,0,50,5.3,5.2,

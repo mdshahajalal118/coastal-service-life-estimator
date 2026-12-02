@@ -1,0 +1,10 @@
+{
+  "simulated_designs": 3000,
+  "test_designs": 600,
+  "horizon_years": 300.0,
+  "share_beyond_horizon": 0.008666666666666666,
+  "r2_log_time": 0.9906251717625797,
+  "mae_log10_time": 0.04077598201982968,
+  "median_error_pct": 7.368037653693071,
+  "p90_error_pct": 21.68385145586047
+}
