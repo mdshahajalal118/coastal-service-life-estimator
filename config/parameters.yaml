@@ -1,0 +1,42 @@
+# Parameters of the chloride ingress model.
+#
+# IMPORTANT: these values follow the published description of the Life-365
+# service-life model as the author understands it. They have NOT been checked line
+# by line against a cited edition of that documentation. The "uncertainty" section
+# is the author's own ASSUMPTION, chosen to be of a plausible size, and is not taken
+# from a standard. Check and replace every value before any real use.
+
+# --- Diffusion coefficient at 28 days: D28 = 10^(intercept + slope * w/cm)  [m2/s] ---
+d28_intercept: -12.06
+d28_slope: 2.40
+
+# --- Decline of diffusion with age: D(t) = D28 * (28 days / t)^m ---
+m_base: 0.2            # plain Portland cement
+m_scm_gain: 0.4        # m = m_base + m_scm_gain * (fly_ash/cap + slag/cap)
+fly_ash_cap_pct: 50    # % of cementitious material beyond which no further benefit is counted
+slag_cap_pct: 70
+reference_age_days: 28
+decay_hold_years: 25   # diffusion is held constant after this age
+
+# --- Temperature: D(T) = D(Tref) * exp[ U/R * (1/Tref - 1/T) ] ---
+reference_temp_c: 20
+activation_energy_j_per_mol: 35000
+
+# --- Corrosion threshold and propagation ---
+chloride_threshold_pct: 0.05     # % by mass of concrete, uncoated steel
+propagation_years: 6             # from the start of corrosion to first repair
+
+# --- Exposure zones: maximum surface chloride (% by mass of concrete) and years to reach it ---
+exposure_zones:
+  marine_splash:   {cs_max: 0.8, buildup_years: 0}
+  marine_spray:    {cs_max: 1.0, buildup_years: 10}
+  within_800m:     {cs_max: 0.6, buildup_years: 15}
+  within_1500m:    {cs_max: 0.6, buildup_years: 30}
+
+# --- Uncertainty used in the Monte Carlo analysis (AUTHOR'S ASSUMPTIONS) ---
+uncertainty:
+  d28_cov: 0.25            # lognormal coefficient of variation of D28
+  m_sd: 0.03               # normal standard deviation of the decay index
+  cover_sd_mm: 8.0         # normal standard deviation of the as-built cover
+  cs_cov: 0.20             # lognormal coefficient of variation of the surface chloride
+  threshold_cov: 0.20      # lognormal coefficient of variation of the threshold
